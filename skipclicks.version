@@ -6,8 +6,8 @@
 	"modVersion": {
 		"major":1,
 		"minor":1,
-		"patch":0
+		"patch":1
 	},
-	"starsectorVersion":"0.98.5a-RC4",
+	"starsectorVersion":"0.98.5a-RC10",
 	"directDownloadURL":"https://github.com/andrzejsokolowski/starsector-skipclicks/releases/latest/download/SkipClicks.zip"
 }
