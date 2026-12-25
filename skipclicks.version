@@ -5,8 +5,8 @@
 	"modThreadId":36277,
 	"modVersion": {
 		"major":1,
-		"minor":1,
-		"patch":1
+		"minor":2,
+		"patch":0
 	},
 	"starsectorVersion":"0.98.5a-RC10",
 	"directDownloadURL":"https://github.com/andrzejsokolowski/starsector-skipclicks/releases/latest/download/SkipClicks.zip"

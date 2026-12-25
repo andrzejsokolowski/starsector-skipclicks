@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-import org.apache.log4j.Logger;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -31,10 +30,9 @@ import com.fs.starfarer.api.campaign.rules.RuleAPI;
  * PopulateOptions (fired with FireAll) blocks when it matches; a rule on any other trigger (fired with
  * FireBest) blocks when it is the best match. The option panel has no getter for an option's enabled state,
  * so this is how the survey option's state is known no matter in which order the rules' scripts run.
+ * asked through RuleProbe, so a condition that changes memory as it is checked is put back.
  */
 public final class SurveyBlockers {
-
-    private static final Logger log = Global.getLogger(SurveyBlockers.class);
 
     private static final Pattern BLOCKS = Pattern.compile(
             "(?m)^\\s*(SetEnabled\\s+surveyPerform\\s+false|RemoveOption\\s+surveyPerform)\\b");
@@ -42,7 +40,7 @@ public final class SurveyBlockers {
     private static final String RULES = "data/campaign/rules.csv";
 
     /**
-     * The blockers in the game's own rules.csv (0.98.5a-RC4). Not read from the file: "starsector-core" is not a
+     * The blockers in the game's own rules.csv (0.98a-RC8). Not read from the file: "starsector-core" is not a
      * mod, so the per-mod reads below cannot reach it, and the game's own rules do not change between launches.
      */
     private static final List<String[]> VANILLA = Arrays.asList(
@@ -72,13 +70,13 @@ public final class SurveyBlockers {
             String trigger = blocker[1];
             if ("PopulateOptions".equals(trigger)) {
                 if (populate == null) {
-                    populate = Global.getSector().getRules().getAllMatching(null, trigger, dialog, memoryMap);
+                    populate = RuleProbe.allMatching(dialog, memoryMap, trigger);
                 }
                 for (RuleAPI rule : populate) {
                     if (id.equals(rule.getId())) return id;
                 }
             } else {
-                RuleAPI best = Global.getSector().getRules().getBestMatching(null, trigger, dialog, memoryMap);
+                RuleAPI best = RuleProbe.bestRule(dialog, memoryMap, trigger);
                 if (best != null && id.equals(best.getId())) return id;
             }
         }
@@ -114,19 +112,19 @@ public final class SurveyBlockers {
                     addBlockers(Global.getSettings().loadCSV(RULES, mod.getId()), found);
                 } catch (Throwable t) {
                     failed = true;
-                    log.warn("SkipClicks: could not read " + RULES + " of " + mod.getId() + " for survey blockers", t);
+                    Audit.warn("survey blockers", "could not read " + RULES + " of " + mod.getId(), t);
                 }
             }
         } catch (Throwable t) {
             failed = true;
-            log.warn("SkipClicks: could not list the enabled mods for survey blockers", t);
+            Audit.warn("survey blockers", "could not list the enabled mods", t);
         }
         if (failed) {
             for (String[] blocker : KNOWN) found.putIfAbsent(key(blocker), blocker);
-            log.warn("SkipClicks: added the known list of survey blockers because a rules.csv could not be read");
+            Audit.warn("survey blockers", "added the known list of survey blockers because a rules.csv could not be read");
         }
         blockers = Collections.unmodifiableList(new ArrayList<>(found.values()));
-        log.info("SkipClicks: " + blockers.size() + " rules can block the normal survey; Fast survey follows them ("
+        Audit.info("survey blockers", blockers.size() + " rules can block the normal survey; Fast survey follows them ("
                 + files + " rules.csv files, " + parsed + " read in full, "
                 + (System.nanoTime() - start) / 1000000L + " ms)");
         return blockers;

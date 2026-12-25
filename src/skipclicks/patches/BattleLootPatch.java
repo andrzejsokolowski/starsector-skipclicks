@@ -18,6 +18,7 @@ import patchlib.api.match.MethodMatch;
 import patchlib.api.patch.After;
 import patchlib.api.patch.Patch;
 import skipclicks.Settings;
+import skipclicks.rulecmd.BattleLoot;
 
 /**
  * After a won battle with recoverable ships, the fleet dialog shows "Consider ship recovery" and
@@ -52,6 +53,8 @@ public class BattleLootPatch {
             FleetInteractionDialogPluginImpl self = context.getInferredSelf();
             InteractionDialogAPI dialog = Global.getSector().getCampaignUI().getCurrentInteractionDialog();
             if (self == null || dialog == null || dialog.getPlugin() != self) return;
+            // "Take battle loot" clicks the wreckage itself on the next frame, and takes the loot.
+            if (BattleLoot.handles(self)) return;
 
             OptionPanelAPI options = dialog.getOptionPanel();
             if (!options.hasOption(OptionId.CONTINUE_LOOT)) return;

@@ -5,6 +5,9 @@ skc_fastSurveyOpt,PopulateOptions,"$market.isPlanetConditionMarketOnly
 !HostileFleetNearbyAndAware
 SKC_FastSurvey enabled",SKC_FastSurvey prepare,,1:skc_fastSurvey:Fast survey,
 skc_fastSurveySel,DialogOptionSelected,$option == skc_fastSurvey,SKC_FastSurvey perform,,,
+"# After a Fast survey click was handed to a survey event, the event's Continue the survey finishes the fast survey (setting skc_fastSurveyAfterStory). Only in the same dialog, when vanilla's survey screen would open.",,,,,,
+skc_fastSurveyResume,DialogOptionSelected,"$option == surveyPerform
+SKC_FastSurvey resume score:100000",SKC_FastSurvey perform,,,
 ,,,,,,
 # SkipClicks: salvage and cargo pods. Each rule steps in only where vanilla's rule would have run (SKC_Skip check asks the game which rule wins without SkipClicks); another mod's rule there runs untouched.,,,,,,
 skc_salSkipExplore,SalvageCheckHostile,"!HostileFleetNearbyAndAware
@@ -16,3 +19,5 @@ skc_salDefendersContinue,BeatDefendersContinue,SKC_Skip check skc_skipDefendersC
 skc_podsOpen,OpenInteractionDialog,"$customType == cargo_pods
 !$locked
 SKC_Skip check skc_skipPodsExamine OpenInteractionDialog pods_start score:100000",SKC_Skip run OpenInteractionDialog podsOpen 3,,,
+"# After a cargo pods loot screen with something left, the pods menu is drawn again; Leave follows on the next frame (setting skc_lootLeave).",,,,,,
+skc_podsLeaveAfterLoot,CargoPodsOptionsUpdate,$customType == cargo_pods,SKC_BackToSpace podsMenu,,,

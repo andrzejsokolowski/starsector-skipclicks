@@ -3,14 +3,16 @@
 These instructions apply to this repository, including when it is opened without the parent mod workspace.
 The workspace `AGENTS.md` one folder up still governs releases, packaging, Git identity and communication.
 
-## Notion
+## Venolio
 
-Tasks, history and test lists: the **SkipClicks board** in Andrzej's Notion, under **Starsector mods**
-(`collection://394eac91-d1c3-4dfe-bbb7-b59a13de4571`). Working rules and game API notes: **Claude
-Information** (`collection://7bf9b1d6-b9e5-4b62-87f1-757bbaa51919`), starting with "Start here: working
-on Starsector mods through Notion". Ticket ids start with SKC. Read the board with
-`notion-query-data-sources` mode `view` on `view://41120ca7-5d20-8147-b70f-000c5b7054c8`. Update the
-board during the work, not only at release time.
+Tasks, history and test lists: the **SkipClicks board** in the author's Venolio app (space Local
+files, page Starsector mods), database `9a4378d5-60d2-4707-867d-fb7d3e5630ce`. Working rules and
+game API notes: **Claude Information** (database `403b0ef6-5c01-4432-a3d3-5e6384ec98c2`), starting
+with "Start here: working on Starsector mods through Venolio". Ticket ids start with SKC. Update the
+board during the work, not only at release time. Venolio shows no ticket numbers yet, so find a
+ticket by its title. Read the board with `query_database` on the database id above, and open a
+ticket with `fetch` or `get_page`. Notion is no longer used (since 2026-12-08). The Venolio tools
+(`mcp__venolio__*`) are deferred: load them with ToolSearch first.
 
 ## Build
 
@@ -54,11 +56,23 @@ names the game folder), runs the checks and writes `SkipClicks.zip` in this fold
   drops, seed, density and value recovery as vanilla; one scavenge takes the whole field because
   FIELD_SALVAGE_FRACTION_PER_ATTEMPT is 1) and adds it to the target's extra salvage. After it, removes the
   new field and grants its XP (`baseSalvageXP * density`, as ScavengeAbility does). No new field means the
-  salvage did not run there, so the extra loot is taken back.
+  salvage did not run there, so the extra loot is taken back. `DebrisAccident` rolls the field's accident
+  with vanilla's seed and chance, and the field's loot goes through the loot listeners. The log line
+  `[merge check] ok` compares the loot screen with a real scavenge of the spawned field.
+- Survey events: a rule other than vanilla's that answers `surveyPerform` gets the Fast survey click.
+  `skc_fastSurveyResume` finishes the fast survey on an event's own Continue the survey (extra).
+- `BattleDriver` - transient script, once per frame on the open dialog: `AutoJump`, `AutoPursuit` (with
+  `PursuitWrapper` as the dialog plugin while its option is up, and `VanillaPursuit` for the game's own
+  code), `BattleLoot` (`LootRecorder` and `LootTaker`), and the Skip Explore click, which waits one frame.
+  `BackToSpace` closes the dialog after ruins and pods loot. Nothing here is saved.
+- `Audit` writes every step and refusal to starsector.log as `SkipClicks: [tag]`. Search for `MISMATCH`
+  and `[refused]` first when something looks wrong.
 - `src/skipclicks/patches/BattleLootPatch` - PatchLib @After on
   `FleetInteractionDialogPluginImpl.optionSelected` (subtype match, most derived call only): after
-  RECOVERY_CONTINUE, selects CONTINUE_LOOT when it is the only option.
-- `src/skipclicks/Settings` - LunaLib reads with defaults.
+  RECOVERY_CONTINUE, selects CONTINUE_LOOT when it is the only option. Does nothing when Take battle loot
+  handles that dialog.
+- `src/skipclicks/Settings` - LunaLib reads with defaults: skips on, extras (`extra(key)`) off. New extras
+  always start off (author, 2026-12-25). Survey events have no switch: skipping them was a bug.
 
 PatchLib is optional. Only `skipclicks.patches` may name PatchLib classes (`checkPatchLibIsolated`
 fails the build otherwise), so without PatchLib the patch class is never loaded and the rest works.

@@ -1,3 +1,17 @@
+Version 1.2.0 (2026-12-25)
+- Fixed: Fast survey skipped survey events, such as the Galatia Academy data core and Industrial Evolution's archivist stories. They now happen as with the normal survey.
+- Fixed: leftover debris that goes into the loot now has the same accident risk as scavenging it yourself, and other mods that change salvage loot now see it.
+- Fixed: a fast survey that fails halfway puts everything back instead of keeping the supplies.
+- New: choose the fast survey sound (survey chime, button click or off) and its volume.
+- New extras, each with its own switch in the LunaLib settings and off by default:
+- Extra: leave after a fast survey when the planet has no unexplored ruins.
+- Extra: Fast survey goes on to the ruins, and on to their loot.
+- Extra: Fast survey goes on after a survey event.
+- Extra: Confirm and Continue on ruins or cargo pods goes back to space.
+- Extra: Auto pursuit, an option that sends just enough ships after a beaten fleet, the ones with the most combat readiness left.
+- Extra: Take battle loot and Take battle debris. They stop on the loot screen if it does not all fit.
+- Extra: autopilot jumps through jump points without asking, and can turn the transponder on when the game asks.
+
 Version 1.1.1 (2026-12-10)
 - Now lists Starsector 0.98.5a-RC10 as its game version.
 
