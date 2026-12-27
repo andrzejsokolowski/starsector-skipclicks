@@ -27,7 +27,7 @@ import skipclicks.Settings;
 /**
  * After a won battle, back to space with the loot taken, on two dialogs:
  *
- * 1. The fleet dialog (vanilla's FleetInteractionDialogPluginImpl or Nexerelin's subclass, nothing else), after its
+ * 1. The fleet dialog (vanilla's FleetInteractionDialogPluginImpl or a subclass on AutoPursuit.FLEET_DIALOGS), after its
  *    winningPath (0.98a). Each screen is recognised by its exact options (OptionPanelAPI.hasOption and the count):
  *    - [Pick through the wreckage] alone: clicked; the loot screen it opens is taken whole if it fits (LootRecorder /
  *      LootTaker, inside reportAboutToShowLootToPlayer so the screen's submarket copy is empty and zero pods spawn),

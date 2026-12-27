@@ -49,7 +49,8 @@ public final class AutoPursuit {
      * The fleet dialogs whose pursuit screen is vanilla's. Nexerelin's runs every normal fleet encounter here; vanilla's
      * own class runs the fights other code starts with its own config (derelict defenders, station fights, missions);
      * plus thin bounty/faction subclasses in this install that inherit vanilla's pursuit flow unchanged.
-     * Any other subclass is a mod's own screen and is left alone.
+     * Any other subclass is a mod's own screen and is left alone. BattleLoot uses this list too, and SkipEasyCombat
+     * keeps its own (SkipOption.DIALOGS).
      */
     static final Set<String> FLEET_DIALOGS = new HashSet<>(java.util.Arrays.asList(
             VANILLA_FID,
@@ -57,7 +58,17 @@ public final class AutoPursuit {
             "data.campaign.DANexVirtuousFleetInteractionDialogPluginImpl",
             "data.campaign.DAVirtuousFleetInteractionDialogPluginImpl",
             "org.magiclib.bounty.MagicBountyFleetInteractionDialogPlugin",
-            "data.scripts.campaign.SWP_IBBInteractionDialogPlugin"
+            "data.scripts.campaign.SWP_IBBInteractionDialogPlugin",
+            // Ruthless Sector puts one of these in place of the dialogs above, for every fleet. They only add its
+            // bookkeeping to backFromEngagement.
+            "ruthless_sector.campaign.FleetInteractionDialogPlugin",
+            "ruthless_sector.campaign.NexCompatibleFleetInteractionDialogPlugin",
+            "ruthless_sector.campaign.MagicBountyCompatibleInteractionDialogPlugin",
+            "ruthless_sector.campaign.SwpCompatibleFleetInteractionDialogPlugin",
+            "ruthless_sector.campaign.ThiCompatibleFleetInteractionDialogPlugin",
+            // In place of vanilla's when Nexerelin is not installed. (Exotica Technologies 2.1.1 has such a class too,
+            // but never registers it: its fights run on vanilla's.)
+            "uncappedrecovery.UncappedFleetInteractionDialogPlugin"
     ));
 
     private AutoPursuit() {}

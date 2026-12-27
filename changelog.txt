@@ -1,3 +1,7 @@
+Version 1.2.1 (2026-12-27)
+- Fixed: Auto pursuit and Take battle loot did nothing when Ruthless Sector is installed.
+- Fixed: Auto pursuit and Take battle loot did nothing with Uncapped Recovery when Nexerelin is not installed.
+
 Version 1.2.0 (2026-12-25)
 - Fixed: Fast survey skipped survey events, such as the Galatia Academy data core and Industrial Evolution's archivist stories. They now happen as with the normal survey.
 - Fixed: leftover debris that goes into the loot now has the same accident risk as scavenging it yourself, and other mods that change salvage loot now see it.
